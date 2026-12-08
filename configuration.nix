@@ -2,6 +2,8 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
+# Updating to 26.11 soon.
+
 { config, pkgs, ... }:
 
 {
