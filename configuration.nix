@@ -24,6 +24,20 @@
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
+  # Old NVIDIA hardware config
+  hardware.graphics.enable = true;
+
+  services.xserver.videoDrivers = [ "nvidia" ];
+
+  hardware.nvidia = {
+    open = false;
+    branch = "legacy_580";
+  };
+
+  # Allow unfree packages
+  nixpkgs.config.allowUnfree = true;
+  
+
   # Enable networking
   networking.networkmanager.enable = true;
 
@@ -125,8 +139,6 @@
   # Install firefox.
   programs.firefox.enable = true;
   
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
   
 
   # List packages installed in system profile. To search, run:
