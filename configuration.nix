@@ -41,7 +41,7 @@
   hardware.nvidia.powerManagement = {
     enabled = true;
     finegrained = false;
-  }
+  };
   
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
