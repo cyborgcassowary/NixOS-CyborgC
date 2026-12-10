@@ -37,11 +37,14 @@
 
   # By enabling, sleep / suspend issues resolve crashing applications on NixOS 26.11
   # always keep the finegrained disabled for Nvidia 1080 /  Pascal GPUs
-
-  hardware.nvidia.powerManagement = {
-    enabled = true;
-    finegrained = false;
-  };
+  hardware.nvidia.powerManagement.enabled=true;
+  hardware.nvidia.powerManagement.finegrained = false;
+ 
+ # Doesn't work
+#hardware.nvidia.powerManagement = {
+#   enabled = true;
+#   finegrained = false;
+#};
   
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
