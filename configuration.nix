@@ -34,12 +34,15 @@
     branch = "legacy_580";
   };
 
-  # Resolving sleep issues crashing applications on NixOS 26.11
-  hardware.nvidia.powerManagement.enable = true;
-  
-  # always keep this disabled for Nvidia 1080 /  Pascal GPUs
-  hardware.nvidia.powerManagement.finegrained = false;
 
+  # By enabling, sleep / suspend issues resolve crashing applications on NixOS 26.11
+  # always keep the finegrained disabled for Nvidia 1080 /  Pascal GPUs
+
+  hardware.nvidia.powerManagement = {
+    enabled = true;
+    finegrained = false;
+  }
+  
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
   
